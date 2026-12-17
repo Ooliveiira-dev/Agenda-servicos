@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { supabase } from '../lib/supabase'
-
+import Servicos from '../components/Servicos'
 type Negocio = {
   id: string
   nome: string
@@ -121,16 +121,20 @@ export default function Painel() {
       <section className="mx-auto max-w-2xl mt-8">
         {carregando && <p className="text-zinc-400">Carregando...</p>}
 
-        {!carregando && negocio && (
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6 space-y-2">
-            <p className="text-sm text-zinc-400">Teu negócio</p>
-            <h2 className="text-2xl font-bold">{negocio.nome}</h2>
-            <p className="text-zinc-400">
-              {TIPOS.find((t) => t.valor === negocio.tipo)?.rotulo}
-            </p>
-            <p className="text-sm text-zinc-500">Link público: /{negocio.slug}</p>
-          </div>
-        )}
+       {!carregando && negocio && (
+  <div className="space-y-8">
+    <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6 space-y-2">
+      <p className="text-sm text-zinc-400">Teu negócio</p>
+      <h2 className="text-2xl font-bold">{negocio.nome}</h2>
+      <p className="text-zinc-400">
+        {TIPOS.find((t) => t.valor === negocio.tipo)?.rotulo}
+      </p>
+      <p className="text-sm text-zinc-500">Link público: /{negocio.slug}</p>
+    </div>
+
+    <Servicos negocioId={negocio.id} />
+  </div>
+)}
 
         {!carregando && !negocio && (
           <form onSubmit={criarNegocio} className="space-y-4">
