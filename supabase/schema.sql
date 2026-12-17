@@ -60,3 +60,5 @@ create table agendamentos (
     tstzrange(inicio, fim) with &&
   ) where (status = 'confirmado')
 );
+alter table negocios
+  add constraint negocios_dono_unico unique (dono_id);
