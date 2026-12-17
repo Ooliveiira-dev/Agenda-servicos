@@ -83,7 +83,7 @@ export default function Painel() {
 
     const { data, error } = await supabase
       .from('negocios')
-      .insert({ dono_id: '00000000-0000-0000-0000-000000000000',, nome, tipo, slug })
+     .insert({ dono_id: user.id, nome, tipo, slug })
       .select('id, nome, slug, tipo')
       .single()
 
