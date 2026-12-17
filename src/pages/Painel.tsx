@@ -3,13 +3,14 @@ import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { supabase } from '../lib/supabase'
 import Servicos from '../components/Servicos'
+import Profissionais from '../components/Profissionais'
+
 type Negocio = {
   id: string
   nome: string
   slug: string
   tipo: string
 }
-
 const TIPOS = [
   { valor: 'barbearia', rotulo: 'Barbearia' },
   { valor: 'salao', rotulo: 'Salão de beleza' },
