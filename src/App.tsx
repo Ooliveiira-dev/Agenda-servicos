@@ -3,6 +3,7 @@ import Login from './pages/Login'
 import Cadastro from './pages/Cadastro'
 import Painel from './pages/Painel'
 import RotaProtegida from './components/RotaProtegida'
+import Agendar from './pages/Agendar'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           </RotaProtegida>
         }
       />
+      <Route path="/:slug" element={<Agendar />} />
     </Routes>
   )
 }
