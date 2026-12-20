@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { SubmitEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { supabase } from '../lib/supabase'
 import Servicos from '../components/Servicos'
@@ -63,7 +63,7 @@ export default function Painel() {
     carregarNegocio()
   }, [])
 
-  async function criarNegocio(e: FormEvent<HTMLFormElement>) {
+  async function criarNegocio(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     setErro(null)
 
@@ -134,6 +134,7 @@ export default function Painel() {
     </div>
 
     <Servicos negocioId={negocio.id} />
+  <Profissionais negocioId={negocio.id} />
   </div>
 )}
 

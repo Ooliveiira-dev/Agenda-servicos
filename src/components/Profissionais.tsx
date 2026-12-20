@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { SubmitEvent } from 'react'
 import { supabase } from '../lib/supabase'
 import HorariosTrabalho from './HorariosTrabalho'
 
@@ -33,7 +33,7 @@ export default function Profissionais({ negocioId }: { negocioId: string }) {
     carregar()
   }, [negocioId])
 
-  async function adicionar(e: FormEvent<HTMLFormElement>) {
+  async function adicionar(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     setErro(null)
     setSalvando(true)
