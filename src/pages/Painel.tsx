@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import type { SubmitEvent } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { supabase } from '../lib/supabase'
 import Servicos from '../components/Servicos'
 import Profissionais from '../components/Profissionais'
+import Agenda from '../components/Agenda'
 
 type Negocio = {
   id: string
@@ -122,21 +123,27 @@ export default function Painel() {
       <section className="mx-auto max-w-2xl mt-8">
         {carregando && <p className="text-zinc-400">Carregando...</p>}
 
-       {!carregando && negocio && (
-  <div className="space-y-8">
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6 space-y-2">
-      <p className="text-sm text-zinc-400">Teu negócio</p>
-      <h2 className="text-2xl font-bold">{negocio.nome}</h2>
-      <p className="text-zinc-400">
-        {TIPOS.find((t) => t.valor === negocio.tipo)?.rotulo}
-      </p>
-      <p className="text-sm text-zinc-500">Link público: /{negocio.slug}</p>
-    </div>
+        {!carregando && negocio && (
+          <div className="space-y-10">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6 space-y-2">
+              <p className="text-sm text-zinc-400">Teu negócio</p>
+              <h2 className="text-2xl font-bold">{negocio.nome}</h2>
+              <p className="text-zinc-400">
+                {TIPOS.find((t) => t.valor === negocio.tipo)?.rotulo}
+              </p>
+              <p className="text-sm text-zinc-500">
+                Link público:{' '}
+                <Link to={`/${negocio.slug}`} target="_blank" className="underline hover:text-zinc-300">
+                  /{negocio.slug}
+                </Link>
+              </p>
+            </div>
 
-    <Servicos negocioId={negocio.id} />
-  <Profissionais negocioId={negocio.id} />
-  </div>
-)}
+            <Agenda negocioId={negocio.id} />
+            <Servicos negocioId={negocio.id} />
+            <Profissionais negocioId={negocio.id} />
+          </div>
+        )}
 
         {!carregando && !negocio && (
           <form onSubmit={criarNegocio} className="space-y-4">
