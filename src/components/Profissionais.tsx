@@ -16,6 +16,7 @@ export default function Profissionais({ negocioId }: { negocioId: string }) {
   const [erro, setErro] = useState<string | null>(null)
   const [salvando, setSalvando] = useState(false)
   const [abertoId, setAbertoId] = useState<string | null>(null)
+  const [editandoId, setEditandoId] = useState<string | null>(null)
 
   useEffect(() => {
     async function carregar() {
@@ -33,16 +34,35 @@ export default function Profissionais({ negocioId }: { negocioId: string }) {
     carregar()
   }, [negocioId])
 
+  function editar(p: Profissional) {
+    setEditandoId(p.id)
+    setNome(p.nome)
+    setErro(null)
+  }
+
+  function limparFormulario() {
+    setEditandoId(null)
+    setNome('')
+    setErro(null)
+  }
+
   async function adicionar(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     setErro(null)
     setSalvando(true)
 
-    const { data, error } = await supabase
-      .from('profissionais')
-      .insert({ negocio_id: negocioId, nome })
-      .select('id, nome, ativo')
-      .single()
+    const { data, error } = editandoId
+      ? await supabase
+          .from('profissionais')
+          .update({ nome: nome.trim() })
+          .eq('id', editandoId)
+          .select('id, nome, ativo')
+          .single()
+      : await supabase
+          .from('profissionais')
+          .insert({ negocio_id: negocioId, nome: nome.trim() })
+          .select('id, nome, ativo')
+          .single()
 
     setSalvando(false)
 
@@ -52,9 +72,12 @@ export default function Profissionais({ negocioId }: { negocioId: string }) {
     }
 
     setProfissionais((atual) =>
-      [...atual, data].sort((a, b) => a.nome.localeCompare(b.nome))
+      (editandoId
+        ? atual.map((x) => (x.id === data.id ? data : x))
+        : [...atual, data]
+      ).sort((a, b) => a.nome.localeCompare(b.nome))
     )
-    setNome('')
+    limparFormulario()
   }
 
   async function alternarAtivo(p: Profissional) {
@@ -95,6 +118,12 @@ export default function Profissionais({ negocioId }: { negocioId: string }) {
               <p className="font-semibold">{p.nome}</p>
               <div className="flex gap-2">
                 <button
+                  onClick={() => editar(p)}
+                  className="text-sm rounded-lg border border-zinc-700 px-3 py-1 hover:bg-zinc-800"
+                >
+                  Editar
+                </button>
+                <button
                   onClick={() => setAbertoId(abertoId === p.id ? null : p.id)}
                   className="text-sm rounded-lg border border-zinc-700 px-3 py-1 hover:bg-zinc-800"
                 >
@@ -130,8 +159,17 @@ export default function Profissionais({ negocioId }: { negocioId: string }) {
           disabled={salvando}
           className="rounded-lg bg-zinc-100 text-zinc-950 font-semibold px-4 py-2 disabled:opacity-50"
         >
-          {salvando ? 'Salvando...' : 'Adicionar'}
+          {salvando ? 'Salvando...' : editandoId ? 'Salvar' : 'Adicionar'}
         </button>
+        {editandoId && (
+          <button
+            type="button"
+            onClick={limparFormulario}
+            className="rounded-lg border border-zinc-700 px-4 py-2 hover:bg-zinc-900"
+          >
+            Cancelar
+          </button>
+        )}
       </form>
 
       {erro && <p className="text-sm text-red-400">{erro}</p>}
