@@ -2,6 +2,8 @@
 
 Sistema de agendamento online para negócios de serviço — barbearias, salões, estúdios, pet shops e consultórios. O dono cadastra serviços, profissionais e horários; o cliente escolhe o horário livre e agenda sem precisar criar conta.
 
+**Acesse:** [agenda-servicos-4bd.vercel.app](https://agenda-servicos-4bd.vercel.app) · Página pública de exemplo: [/barbearia-orfana](https://agenda-servicos-4bd.vercel.app/barbearia-orfana)
+
 > 🚧 **Em desenvolvimento.** Acompanhe o progresso pelos commits.
 
 ## O problema que ele resolve
@@ -28,17 +30,19 @@ Em português: o banco recusa qualquer agendamento confirmado em que o profissio
 **Pronto**
 
 - [x] Modelagem do banco com chaves, restrições (`check`) e regra de conflito
-- [x] Row Level Security (RLS) ativado em todas as tabelas
+- [x] Row Level Security (RLS) com regras de acesso por dono do negócio
 - [x] Cadastro e login com Supabase Auth
 - [x] Rota protegida para o painel e logout
+- [x] Cadastro de negócio, serviços, profissionais e horários de trabalho
+- [x] Página pública de agendamento, mostrando só os horários livres
+- [x] Funções no banco (RPC) que validam e criam o agendamento sem expor dados de clientes
+- [x] Agenda do dia no painel, com cancelamento e contato por WhatsApp
+- [x] Deploy na Vercel
 
 **Próximos passos**
 
-- [ ] Regras de acesso (RLS) por dono do negócio
-- [ ] Cadastro de negócio, serviços, profissionais e horários de trabalho
-- [ ] Página pública de agendamento para o cliente
-- [ ] Painel com os agendamentos do dia
-- [ ] Testes, responsividade e deploy
+- [ ] Edição de serviços e profissionais
+- [ ] Testes automatizados
 - [ ] Assistente de IA que agenda pelo chat
 
 ## Tecnologias
