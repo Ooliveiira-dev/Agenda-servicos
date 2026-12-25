@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { SubmitEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { supabase } from '../lib/supabase'
+import { traduzirErroAuth } from '../lib/erros'
 
 export default function Cadastro() {
   const [email, setEmail] = useState('')
@@ -23,7 +24,7 @@ export default function Cadastro() {
     setCarregando(false)
 
     if (error) {
-      setErro(error.message)
+      setErro(traduzirErroAuth(error))
       return
     }
 
